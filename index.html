@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playlist</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="w-full h-screen">
+    <main class="w-full h-full bg-black flex font-mono">
+      <section
+        class="left w-[30%] h-screen bg-[#3d3a3a3a] p-6 flex flex-col gap-6"
+      >
+        <h1 class="text-[#646161] text-xl pl-1">Now Playing</h1>
+        <div class="logo w-[90%] h-[40%] bg-green-700 rounded-xl relative">
+          <i
+            class="ri-music-2-line absolute left-[50%] top-[50%] transform -translate-x-1/2 -translate-y-1/2 text-6xl text-white"
+          ></i>
+        </div>
+        <div class="name text-white">
+          <h1 onclick="playsong(0)" id="song-title">No Song Playing</h1>
+          <h3 id="artist-name" class="text-[#ffffff76]">....</h3>
+        </div>
+        <div
+          id="progress-bar"
+          class="progressbar w-0 h-[3px] bg-[#ffffff37] rounded-2xl"
+        ></div>
+        <div class="timeraw flex justify-between text-white">
+          <span id="current-time">0:00</span>
+          <span id="total-time">0:00</span>
+        </div>
+        <div class="controls flex gap-2">
+          <button
+            id="Shuffle"
+            class="border-2 border-[#ffffff37] rounded-xl px-5 py-1"
+          >
+            <i class="ri-shuffle-fill text-white"></i>
+          </button>
+          <button
+            id="prev-button"
+            class="border-2 border-[#ffffff37] rounded-xl px-5 py-1"
+          >
+            <i class="ri-skip-back-line text-white"></i>
+          </button>
+          <button
+            id="play-button"
+            class="border-2 border-[#ffffff37] rounded-xl px-5 py-1"
+          >
+            <i id="play-icon" class="ri-play-line text-white"></i>
+          </button>
+          <button
+            id="next-button"
+            class="border-2 border-[#ffffff37] rounded-xl px-5 py-1"
+          >
+            <i class="ri-skip-forward-line text-white"></i>
+          </button>
+          <button
+            id="repeat-button"
+            class="border-2 border-[#ffffff37] rounded-xl px-5 py-1"
+          >
+            <i class="ri-repeat-line text-white"></i>
+          </button>
+        </div>
+      </section>
+      <section class="right text-white p-8 w-[70%]">
+        <div class="navbar flex justify-between items-center">
+          <div class="left ">
+            <h1 class="text-xl">My Playlist</h1>
+          </div>
+          <div class="right flex gap-4">
+            <button
+              id="bedge"
+              class="border-2 text-2xl border-[#ffffff40] px-4 py-1 rounded-[5px]"
+            ></button>
+            <button
+              class="flex gap-2 border-2 border-[#ffffff40] px-5 py-2 rounded-[5px]"
+            >
+              <i class="ri-shuffle-fill text-white"></i>
+              <h2>Shuffle</h2>
+            </button>
+          </div>
+        </div>
+        <div class="centerpart flex gap-3 pt-5">
+        
+ <input
+            id="song-inp"
+            type="text"
+            placeholder="Song...."
+            class="text-[#ffffff8f] border border-[#ffffff40]  px-3 py-2 rounded"
+          />
+ <input
+            id="artist-inp"
+            type="text"
+            placeholder="artist-name...."
+            class="text-[#ffffff8f] border border-[#ffffff40] w-[150px]  px-3 py-2 rounded"
+          />
+ <!-- <input
+            id="duration-inp"
+            type="text"
+            placeholder="duration...."
+            class="text-[#ffffff8f] border border-[#ffffff40] w-[80px] px-3 py-2 rounded"
+          /> -->
+          <input
+            id="song-file"
+            type="file"
+            accept="audio/*"
+            class="text-[#ffffff58] border border-[#ffffff40] px-3 py-2 rounded"
+          />
+          <button
+            id="add-btn"
+            class="flex items-center gap-3 border-2 border-[#ffffff55] px-8 py-0 rounded-sm cursor-pointer"
+          >
+            <i class="ri-add-line"></i> Add
+          </button>
+        </div>
+        <div class="bottompart">
+          <div
+            class="labels flex justify-between m-5 border-b-2 border-[#ffffff30] pb-2 uppercase text-[#ffffff7e]"
+          >
+            <span>#</span>
+            <span>title</span>
+            <span>delete</span>
+          </div>
+          <div  id="song-list" class="flex gap-6 flex-col  "></div>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
